@@ -570,8 +570,8 @@ async function cancelChallenge() {
         <a className="brand" href="#">
           <span className="brand-mark"><Activity size={21} /></span>
           <span>
-            PROFIT<span className="gold">TRACK</span>
-            <small>50 · ТОРГОВЫЙ ДНЕВНИК</small>
+            BIX<span className="gold">trade</span>
+<small>20 · ТОРГОВЫЙ ДНЕВНИК</small>
           </span>
         </a>
 
