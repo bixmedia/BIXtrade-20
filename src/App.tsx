@@ -207,7 +207,7 @@ const startedText = startedAt
   // Чистая прибыль или убыток
   const net = trades.reduce((sum, t) => sum + t.pnl, 0);
 
-  // Цель этапа — 2% от начального баланса попытки
+  // Цель этапа — 5% от начального баланса попытки
   const target = (attempt?.startBalance ?? 0) * 0.05;
 
   // Процент выполнения с учётом убытков
