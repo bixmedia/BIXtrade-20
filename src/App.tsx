@@ -846,18 +846,28 @@ const lotsPercent =
                     <span>Этап {stageNo}</span>
                     <small>
                       {status === "passed"
-                        ? (() => {
-                            const percent = getPassedStagePercent(s);
-                            return percent !== null
-                              ? `Пройден · ${percent >= 0 ? "+" : ""}${percent.toLocaleString("ru-RU", {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2
-                                })}%`
-                              : "Пройден";
-                          })()
-                        : status === "locked" ? "Закрыт"
-                        : status === "failed" ? "Не пройден"
-                        : "Активен"}
+  ? (() => {
+      const percent = getPassedStagePercent(s);
+      const drawdown = getStageMaxDrawdownPercent(s);
+
+      return (
+        <>
+          <span>
+            Пройден · {percent !== null
+              ? `${percent >= 0 ? "+" : ""}${percent.toFixed(2)}%`
+              : ""}
+          </span>
+          {drawdown !== null && (
+            <span className="drawdown-text">
+              {" "}· Просадка −{drawdown.toFixed(2)}%
+            </span>
+          )}
+        </>
+      );
+    })()
+  : status === "locked" ? "Закрыт"
+  : status === "failed" ? "Не пройден"
+  : "Активен"}
                     </small>
                   </button>
                 );
