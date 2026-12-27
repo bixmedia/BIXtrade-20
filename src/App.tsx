@@ -208,7 +208,7 @@ const startedText = startedAt
   const net = trades.reduce((sum, t) => sum + t.pnl, 0);
 
   // Цель этапа — 2% от начального баланса попытки
-  const target = (attempt?.startBalance ?? 0) * 0.02;
+  const target = (attempt?.startBalance ?? 0) * 0.05;
 
   // Процент выполнения с учётом убытков
   const progress = target > 0
