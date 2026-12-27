@@ -676,7 +676,7 @@ async function cancelChallenge() {
           </div>
           <div className="stat-card">
             <span>ЦЕЛЬ ТЕКУЩЕГО ЭТАПА</span>
-            <strong>+2.00%</strong>
+            <strong>+5.00%</strong>
             <div className="stat-foot"><Target size={14} /> От баланса начала попытки</div>
           </div>
         </section>
