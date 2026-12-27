@@ -1186,7 +1186,7 @@ async function cancelChallenge() {
         )}
 
         <footer>
-          <span>PROFITTRACK-50</span>
+          <span>BIXtrade-20</span>
           <span>Торговый журнал · Русская версия</span>
           <span>{user ? "· Supabase подключён" : "Вход через Google"}</span>
         </footer>
