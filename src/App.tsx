@@ -1024,8 +1024,9 @@ const lotsPercent =
   inputMode="text"
   required
 />
-                      <label>
-                        Фактический закрытый лот
+</label>
+<label>
+  Фактический закрытый лот
                         <input
                           value={lot}
                           onChange={e => setLot(e.target.value)}
