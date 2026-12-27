@@ -563,10 +563,20 @@ const lotsPercent =
             <p>35 этапов в 7 группах. До трёх попыток на каждом. Пятьдесят сделок в попытке.</p>
           </div>
           <div className="balance-card">
-            <span>ТЕКУЩИЙ БАЛАНС</span>
-            <strong>${money(displayedRun?.currentBalance ?? 0)}</strong>
-            <small><Wallet size={14} /> Баланс испытания</small>
-          </div>
+  <span>ТЕКУЩИЙ БАЛАНС</span>
+  <strong>${money(displayedRun?.currentBalance ?? 0)}</strong>
+  <small><Wallet size={14} /> Баланс испытания</small>
+
+  <div className="detail-row">
+    <span>Всего закрытых лотов</span>
+    <strong>{totalClosedLots.toFixed(2)}</strong>
+  </div>
+
+  <div className="detail-row">
+    <span>От начального баланса</span>
+    <strong>{lotsPercent.toFixed(2)}%</strong>
+  </div>
+</div>
         </section>
         <section className="time-panel">
           <div>
