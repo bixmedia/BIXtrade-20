@@ -1016,14 +1016,14 @@ const lotsPercent =
                     <div className="form-grid">
                       <label>
                         Прибыль / убыток, $
-                        <input
-                          value={pnl}
-                          onChange={e => setPnl(e.target.value)}
-                          placeholder="Например, 12.50"
-                          inputMode="decimal"
-                          required
-                        />
-                      </label>
+<input
+  type="text"
+  value={pnl}
+  onChange={e => setPnl(e.target.value)}
+  placeholder="Например, 12.50 или -8"
+  inputMode="text"
+  required
+/>
                       <label>
                         Фактический закрытый лот
                         <input
