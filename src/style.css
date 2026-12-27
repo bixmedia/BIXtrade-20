@@ -310,3 +310,35 @@ body {
 .recommendation p {
   font-size: 12px;
 }
+/* Дополнительная читаемость на телефонах */
+
+@media (max-width: 760px) {
+  .stage-chip > span:nth-child(2) {
+    font-size: 11px;
+  }
+
+  .stage-chip small {
+    font-size: 10px;
+  }
+
+  .detail-row {
+    font-size: 12px;
+  }
+
+  .detail-row strong {
+    font-size: 13px;
+  }
+
+  .cell {
+    font-size: 10px;
+  }
+
+  .form-grid label {
+    font-size: 12px;
+  }
+
+  .tables-title p,
+  .recommendation p {
+    font-size: 12px;
+  }
+}
