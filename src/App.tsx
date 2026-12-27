@@ -75,6 +75,39 @@ function getPassedStagePercent(stage: Stage): number | null {
 
   return (net / passedAttempt.startBalance) * 100;
 }
+function getStageMaxDrawdownPercent(stage: Stage): number | null {
+  if (stage.attempts.length === 0) {
+    return null;
+  }
+
+  // Баланс, с которого начался весь этап
+  const stageStartBalance = stage.attempts[0].startBalance;
+
+  if (stageStartBalance <= 0) {
+    return null;
+  }
+
+  let lowestBalance = stageStartBalance;
+
+  // Проверяем баланс после каждой сделки во всех попытках
+  for (const attempt of stage.attempts) {
+    let balance = attempt.startBalance;
+
+    for (const trade of attempt.trades) {
+      balance += trade.pnl;
+
+      if (balance < lowestBalance) {
+        lowestBalance = balance;
+      }
+    }
+  }
+
+  // Просадка относительно начального баланса этапа
+  return Math.max(
+    0,
+    ((stageStartBalance - lowestBalance) / stageStartBalance) * 100
+  );
+}
 
 function mapRun(row: any): Run {
   const stages: Stage[] = (row.stage_progress ?? [])
