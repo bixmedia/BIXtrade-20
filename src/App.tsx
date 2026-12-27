@@ -378,7 +378,7 @@ const lotsPercent =
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: window.location.origin + "/ProfitTrack-50/"
+        redirectTo: window.location.origin + "/BIXtrade-20/"
       }
     });
 
