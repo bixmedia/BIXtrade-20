@@ -896,7 +896,7 @@ async function cancelChallenge() {
                   </div>
                     <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
                     <div className="target-badge">
-                      <Target size={16} /> Цель этапа: +2%
+                      <Target size={16} /> Цель этапа: +5%
                     </div>
 
                     <button
