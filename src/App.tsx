@@ -204,6 +204,26 @@ const startedText = startedAt
         sum + s.attempts.reduce((a, x) => a + x.trades.length, 0),
       0
     ) ?? 0;
+  // Общая сумма закрытых лотов за всё испытание
+const totalClosedLots =
+  displayedRun?.stages.reduce(
+    (sum, s) =>
+      sum + s.attempts.reduce(
+        (attemptSum, a) =>
+          attemptSum + a.trades.reduce(
+            (tradeSum, t) => tradeSum + t.lot,
+            0
+          ),
+        0
+      ),
+    0
+  ) ?? 0;
+
+// Процент от начального баланса испытания
+const lotsPercent =
+  displayedRun && displayedRun.initialBalance > 0
+    ? (totalClosedLots / displayedRun.initialBalance) * 100
+    : 0;
 
   const history = useMemo(() => {
     return runs.flatMap(run =>
