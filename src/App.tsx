@@ -556,6 +556,22 @@ const lotsPercent =
       </header>
 
       <main>
+        <section className="broker-ad">
+  <div className="broker-ad-info">
+    <small>РЕКЛАМА</small>
+    <h2>RoboForex</h2>
+    <p>Ищешь брокера для торговли? Познакомься с торговыми возможностями RoboForex.</p>
+  </div>
+
+  <a
+    className="broker-ad-button"
+    href="https://rinfinity.com/a/thth"
+    target="_blank"
+    rel="noopener noreferrer sponsored"
+  >
+    Зарегистрироваться
+  </a>
+</section>
         <section className="welcome">
           <div>
             <div className="eyebrow">ВАША ТОРГОВАЯ ДИСЦИПЛИНА</div>
