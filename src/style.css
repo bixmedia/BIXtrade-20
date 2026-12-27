@@ -259,3 +259,54 @@ footer {
 .toast {
   box-shadow: 0 10px 35px rgba(40, 40, 80, .15);
 }
+/* Крупный и читаемый шрифт */
+
+body {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.welcome p,
+.workspace-head p {
+  font-size: 16px;
+}
+
+.section-heading h2,
+.workspace-head h2 {
+  font-size: 26px;
+}
+
+.stage-chip > span:nth-child(2) {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stage-chip small {
+  font-size: 12px;
+}
+
+.balance-card span,
+.stat-card > span {
+  font-size: 12px;
+}
+
+.stat-card strong {
+  font-size: 28px;
+}
+
+.detail-row {
+  font-size: 14px;
+}
+
+.detail-row strong {
+  font-size: 15px;
+}
+
+.form-grid label {
+  font-size: 13px;
+}
+
+.tables-title p,
+.recommendation p {
+  font-size: 12px;
+}
