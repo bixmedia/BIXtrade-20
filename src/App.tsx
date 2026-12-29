@@ -259,6 +259,7 @@ const startedText = startedAt
   const canTrade =
     Boolean(user) &&
     Boolean(activeRun) &&
+    activeRun?.withdrawalLocked === false &&
     stage?.status === "active" &&
     attempt?.status === "active" &&
     currentTrade <= 50;
