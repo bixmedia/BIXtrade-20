@@ -1253,7 +1253,7 @@ async function recordWithdrawal() {
               </section>
             )}
 
-            {!activeRun && displayedRun.status !== "cancelled" && (
+            {!activeRun && !pendingWithdrawalRun && displayedRun.status !== "cancelled" && (
               <section className="game-over">
                 <div className="eyebrow">
                   {displayedRun.status === "completed"
