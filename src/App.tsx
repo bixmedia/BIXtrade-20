@@ -611,17 +611,19 @@ async function cancelChallenge() {
     setLoading(false);
   }
 async function recordWithdrawal() {
-  if (!supabase || !user || !activeRun || !activeRun.withdrawalLocked) {
+  const run = pendingWithdrawalRun;
+
+  if (!supabase || !user || !run || !run.withdrawalLocked) {
     setNotice("Нет ожидающего оформления вывода.");
     return;
   }
 
   const remainingBalance = Number(
-    (activeRun.withdrawalCycleStart * 1.10).toFixed(2)
+    (run.withdrawalCycleStart * 1.10).toFixed(2)
   );
 
   const amount = Number(
-    (activeRun.currentBalance - remainingBalance).toFixed(2)
+    (run.currentBalance - remainingBalance).toFixed(2)
   );
 
   if (amount <= 0) {
@@ -635,7 +637,7 @@ async function recordWithdrawal() {
   const { data, error } = await supabase.rpc(
     "record_profit_withdrawal",
     {
-      p_run_id: activeRun.id,
+      p_run_id: run.id,
       p_withdrawal_amount: amount
     }
   );
