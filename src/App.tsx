@@ -795,6 +795,30 @@ async function recordWithdrawal() {
       </div>
     </div>
 
+        <button
+      type="button"
+      className="outline-btn"
+      onClick={() => {
+        const audio = saxAudioRef.current;
+        if (!audio) return;
+
+        if (!soundPlaying || audio.paused) {
+          audio.muted = false;
+          setSoundMuted(false);
+
+          audio.play()
+            .then(() => setSoundPlaying(true))
+            .catch(() => setSoundPlaying(false));
+        } else {
+          const nextMuted = !soundMuted;
+          audio.muted = nextMuted;
+          setSoundMuted(nextMuted);
+        }
+      }}
+    >
+      {soundPlaying && !soundMuted ? "Выключить звук" : "Включить звук"}
+    </button>
+
     <button
       type="button"
       className="withdrawal-button"
