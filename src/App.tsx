@@ -1354,8 +1354,31 @@ async function recordWithdrawal() {
                   </div>
                 ))
               )}
+              {runs.flatMap(run =>
+  run.withdrawals.map(withdrawal => (
+    <div
+      className="history-row withdrawal-history-row"
+      key={withdrawal.id}
+    >
+      <span>
+        Вывод №{withdrawal.cycleNo}
+      </span>
 
-              {hasHistory && history.slice().reverse().map((t, i) => (
+      <strong className="positive">
+        +${money(withdrawal.withdrawalAmount)}
+      </strong>
+
+      <small>
+        {new Date(withdrawal.createdAt).toLocaleDateString("ru-RU")}
+      </small>
+
+      <small>
+        Остаток: ${money(withdrawal.remainingBalance)}
+      </small>
+    </div>
+  ))
+)}
+       {hasHistory && history.slice().reverse().map((t, i) => (
                 <div className="history-row" key={`${t.runId}-${t.stage}-${t.attempt}-${t.trade}-${i}`}>
                   <span>
                     Этап {t.stage} · Попытка {t.attempt} · Сделка {t.trade}
