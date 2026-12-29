@@ -715,6 +715,13 @@ async function recordWithdrawal() {
 
   return (
     <div className="app-shell">
+            {pendingWithdrawalRun && (
+        <div className="fireworks-overlay">
+          <div className="firework" />
+          <div className="firework" />
+          <div className="firework" />
+        </div>
+      )}
       <header className="topbar">
         <a className="brand" href="#">
           <span className="brand-mark"><Activity size={21} /></span>
