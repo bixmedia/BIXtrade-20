@@ -257,6 +257,10 @@ const totalProfit = displayedRun
     )
   : 0;
 
+  const totalWithdrawn = displayedRun
+  ? displayedRun.totalWithdrawn
+  : 0;
+
   const activeStageIndex = activeRun
     ? Math.max(0, activeRun.stages.findIndex(s => s.status === "active"))
     : 0;
