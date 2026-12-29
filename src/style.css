@@ -892,3 +892,73 @@ footer {
   .login-btn { font-size: 11px; padding: 8px; }
   .brand { font-size: 14px; }
 }
+.withdrawal-card {
+  width: 100%;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid rgba(46, 204, 113, 0.45);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #142b24, #101c1a);
+  box-shadow: 0 0 30px rgba(46, 204, 113, 0.12);
+}
+
+.withdrawal-icon {
+  color: #4ade80;
+  margin-bottom: 12px;
+}
+
+.withdrawal-card h2 {
+  color: #4ade80;
+  margin: 0 0 10px;
+}
+
+.withdrawal-card p {
+  color: #cbd5d1;
+  line-height: 1.6;
+}
+
+.withdrawal-details {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.withdrawal-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.withdrawal-details span {
+  color: #aab8b1;
+}
+
+.withdrawal-details strong {
+  color: #fff;
+}
+
+.withdrawal-details .withdrawal-amount {
+  color: #4ade80;
+  font-size: 22px;
+}
+
+.withdrawal-button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #062b16;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.withdrawal-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
