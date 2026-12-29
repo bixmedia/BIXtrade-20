@@ -1055,13 +1055,6 @@ async function recordWithdrawal() {
 
       return (
         <>
-          {pendingWithdrawalRun && (
-  <div className="fireworks-overlay">
-    <div className="firework" />
-    <div className="firework" />
-    <div className="firework" />
-  </div>
-)}
           <span>
             Пройден · {percent !== null
               ? `${percent >= 0 ? "+" : ""}${percent.toFixed(2)}%`
