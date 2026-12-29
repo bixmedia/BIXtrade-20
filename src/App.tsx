@@ -204,6 +204,16 @@ const pendingWithdrawalRun =
 
 const displayedRun =
   pendingWithdrawalRun ?? activeRun ?? runs[0] ?? null;
+  
+const withdrawalRemainingBalance = pendingWithdrawalRun
+  ? Number((pendingWithdrawalRun.withdrawalCycleStart * 1.10).toFixed(2))
+  : 0;
+
+const expectedWithdrawalAmount = pendingWithdrawalRun
+  ? Number(
+      (pendingWithdrawalRun.currentBalance - withdrawalRemainingBalance).toFixed(2)
+    )
+  : 0;
 
   const activeStageIndex = activeRun
     ? Math.max(0, activeRun.stages.findIndex(s => s.status === "active"))
