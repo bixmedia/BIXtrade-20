@@ -311,12 +311,41 @@ const lotsPercent =
     const { data, error } = await supabase
       .from("challenge_runs")
       .select(`
-        id,
+          id,
         initial_balance,
         current_balance,
         status,
         created_at,
+        withdrawal_locked,
+        withdrawal_cycle_start,
+        total_withdrawn,
+        withdrawal_cycle_no,
+        profit_withdrawals (
+          id,
+          cycle_no,
+          cycle_start_balance,
+          balance_before_withdrawal,
+          withdrawal_amount,
+          remaining_balance,
+          created_at
+        ),
         stage_progress (
+          id,
+          stage_no,
+          status,
+          attempts (
+            id,
+            attempt_no,
+            start_balance,
+            status,
+            trades (
+              id,
+              trade_no,
+              pnl,
+              closed_lot
+            )
+          )
+        ) (
           id,
           stage_no,
           status,
