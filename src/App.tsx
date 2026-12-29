@@ -19,12 +19,28 @@ type Stage = {
   attempts: Attempt[];
   status: "locked" | "active" | "passed" | "failed";
 };
+
+type Withdrawal = {
+  id: string;
+  cycleNo: number;
+  cycleStartBalance: number;
+  balanceBeforeWithdrawal: number;
+  withdrawalAmount: number;
+  remainingBalance: number;
+  createdAt: string;
+};
+
 type Run = {
   id: string;
   initialBalance: number;
   currentBalance: number;
   status: "active" | "completed" | "failed" | "cancelled";
   createdAt: string;
+  withdrawalLocked: boolean;
+  withdrawalCycleStart: number;
+  totalWithdrawn: number;
+  withdrawalCycleNo: number;
+  withdrawals: Withdrawal[];
   stages: Stage[];
 };
 
