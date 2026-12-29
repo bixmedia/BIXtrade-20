@@ -198,7 +198,12 @@ useEffect(() => {
 }, []);
 
   const activeRun = runs.find(r => r.status === "active") ?? null;
-  const displayedRun = activeRun ?? runs[0] ?? null;
+
+const pendingWithdrawalRun =
+  runs.find(r => r.withdrawalLocked) ?? null;
+
+const displayedRun =
+  pendingWithdrawalRun ?? activeRun ?? runs[0] ?? null;
 
   const activeStageIndex = activeRun
     ? Math.max(0, activeRun.stages.findIndex(s => s.status === "active"))
