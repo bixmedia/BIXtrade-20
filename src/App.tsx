@@ -828,6 +828,13 @@ async function recordWithdrawal() {
     {totalProfit >= 0 ? "+" : ""}${money(totalProfit)}
   </strong>
 </div>
+            
+  <div className="detail-row">
+  <span>Всего выведено</span>
+  <strong className="positive">
+    ${money(displayedRun.totalWithdrawn)}
+  </strong>
+</div>
 
   <div className="detail-row">
     <span>От начального баланса</span>
