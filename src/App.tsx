@@ -714,6 +714,52 @@ async function recordWithdrawal() {
             <h1>Путь к <span>результату.</span></h1>
             <p>35 этапов в 7 группах. До трёх попыток на каждом. Пятьдесят сделок в попытке.</p>
           </div>
+          {pendingWithdrawalRun && (
+  <section className="withdrawal-card">
+    <div className="withdrawal-icon">
+      <Wallet size={28} />
+    </div>
+
+    <h2>Поздравляем! Цель +28% достигнута!</h2>
+
+    <p>
+      Вы успешно завершили торговый цикл.
+      Теперь можно оформить вывод прибыли.
+    </p>
+
+    <div className="withdrawal-details">
+      <div>
+        <span>Сумма для вывода</span>
+        <strong className="withdrawal-amount">
+          ${money(expectedWithdrawalAmount)}
+        </strong>
+      </div>
+
+      <div>
+        <span>Останется на балансе</span>
+        <strong>
+          ${money(withdrawalRemainingBalance)}
+        </strong>
+      </div>
+
+      <div>
+        <span>Баланс до вывода</span>
+        <strong>
+          ${money(pendingWithdrawalRun.currentBalance)}
+        </strong>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      className="withdrawal-button"
+      onClick={recordWithdrawal}
+      disabled={loading}
+    >
+      {loading ? "Оформление..." : "Оформить вывод"}
+    </button>
+  </section>
+)}
           <div className="balance-card">
   <span>ТЕКУЩИЙ БАЛАНС</span>
   <strong>${money(displayedRun?.currentBalance ?? 0)}</strong>
