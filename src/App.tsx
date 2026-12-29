@@ -172,40 +172,7 @@ withdrawals: (row.profit_withdrawals ?? []).map((w: any) => ({
     stages
   };
 }
-function playVictorySound() {
-  const AudioContextClass =
-    window.AudioContext || (window as any).webkitAudioContext;
 
-  if (!AudioContextClass) return;
-
-  const audio = new AudioContextClass();
-
-  const notes = [523.25, 659.25, 783.99, 1046.5];
-
-  notes.forEach((frequency, index) => {
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-
-    const startTime = audio.currentTime + index * 0.22;
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(0.001, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.25, startTime + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
-
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-
-    oscillator.start(startTime);
-    oscillator.stop(startTime + 0.36);
-  });
-
-  setTimeout(() => {
-    audio.close();
-  }, 1800);
-}
 export default function App() {
   const [user, setUser] = useState<any>(null);
   const [authReady, setAuthReady] = useState(false);
