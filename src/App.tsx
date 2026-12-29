@@ -204,6 +204,28 @@ useEffect(() => {
 const pendingWithdrawalRun =
   runs.find(r => r.withdrawalLocked) ?? null;
 
+useEffect(() => {
+  const audio = saxAudioRef.current;
+
+  if (!audio) return;
+
+  if (!pendingWithdrawalRun) {
+    audio.pause();
+    audio.currentTime = 0;
+    setSoundPlaying(false);
+    return;
+  }
+
+  audio.loop = true;
+  audio.muted = soundMuted;
+
+  if (!soundMuted) {
+    audio.play()
+      .then(() => setSoundPlaying(true))
+      .catch(() => setSoundPlaying(false));
+  }
+}, [pendingWithdrawalRun?.id, pendingWithdrawalRun?.withdrawalLocked, soundMuted]);
+
 const displayedRun =
   pendingWithdrawalRun ?? activeRun ?? runs[0] ?? null;
   
