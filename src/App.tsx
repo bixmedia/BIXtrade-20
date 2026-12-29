@@ -345,22 +345,6 @@ const lotsPercent =
               closed_lot
             )
           )
-        ) (
-          id,
-          stage_no,
-          status,
-          attempts (
-            id,
-            attempt_no,
-            start_balance,
-            status,
-            trades (
-              id,
-              trade_no,
-              pnl,
-              closed_lot
-            )
-          )
         )
       `)
       .eq("user_id", userId)
