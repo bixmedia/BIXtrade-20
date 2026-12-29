@@ -248,6 +248,16 @@ const expectedWithdrawalAmount = pendingWithdrawalRun
     )
   : 0;
 
+const totalProfit = displayedRun
+  ? Number(
+      (
+        displayedRun.totalWithdrawn +
+        displayedRun.currentBalance -
+        displayedRun.initialBalance
+      ).toFixed(2)
+    )
+  : 0;
+
   const activeStageIndex = activeRun
     ? Math.max(0, activeRun.stages.findIndex(s => s.status === "active"))
     : 0;
