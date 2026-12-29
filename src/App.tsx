@@ -174,6 +174,7 @@ withdrawals: (row.profit_withdrawals ?? []).map((w: any) => ({
 }
 
 export default function App() {
+  const [withdrawalAmount, setWithdrawalAmount] = useState("");
   const [user, setUser] = useState<any>(null);
   const [authReady, setAuthReady] = useState(false);
   const [runs, setRuns] = useState<Run[]>([]);
