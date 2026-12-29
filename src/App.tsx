@@ -837,7 +837,7 @@ async function recordWithdrawal() {
   <div className="detail-row">
   <span>Всего выведено</span>
   <strong className="positive">
-    ${money(displayedRun.totalWithdrawn)}
+    ${money(totalWithdrawn)}
   </strong>
 </div>
 
