@@ -793,7 +793,7 @@ async function recordWithdrawal() {
           </section>
         )}
 
-        {user && !activeRun && (
+        {user && !activeRun && !pendingWithdrawalRun && (
           <section className="entry-form">
             <div className="entry-title">
               <div>
