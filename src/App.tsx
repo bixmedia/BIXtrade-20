@@ -156,6 +156,19 @@ function mapRun(row: any): Run {
     currentBalance: Number(row.current_balance),
     status: row.status,
     createdAt: row.created_at,
+    withdrawalLocked: Boolean(row.withdrawal_locked),
+withdrawalCycleStart: Number(row.withdrawal_cycle_start ?? row.initial_balance),
+totalWithdrawn: Number(row.total_withdrawn ?? 0),
+withdrawalCycleNo: Number(row.withdrawal_cycle_no ?? 0),
+withdrawals: (row.profit_withdrawals ?? []).map((w: any) => ({
+  id: w.id,
+  cycleNo: Number(w.cycle_no),
+  cycleStartBalance: Number(w.cycle_start_balance),
+  balanceBeforeWithdrawal: Number(w.balance_before_withdrawal),
+  withdrawalAmount: Number(w.withdrawal_amount),
+  remainingBalance: Number(w.remaining_balance),
+  createdAt: w.created_at
+})),
     stages
   };
 }
