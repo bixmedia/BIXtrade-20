@@ -604,7 +604,48 @@ async function cancelChallenge() {
     setLot("0.01");
     setLoading(false);
   }
+async function recordWithdrawal() {
+  if (!supabase || !user || !activeRun || !activeRun.withdrawalLocked) {
+    setNotice("Нет ожидающего оформления вывода.");
+    return;
+  }
 
+  const remainingBalance = Number(
+    (activeRun.withdrawalCycleStart * 1.10).toFixed(2)
+  );
+
+  const amount = Number(
+    (activeRun.currentBalance - remainingBalance).toFixed(2)
+  );
+
+  if (amount <= 0) {
+    setNotice("Сумма вывода должна быть больше нуля.");
+    return;
+  }
+
+  setLoading(true);
+  setNotice("");
+
+  const { data, error } = await supabase.rpc(
+    "record_profit_withdrawal",
+    {
+      p_run_id: activeRun.id,
+      p_withdrawal_amount: amount
+    }
+  );
+
+  if (error) {
+    setNotice("Не удалось оформить вывод: " + error.message);
+    setLoading(false);
+    return;
+  }
+
+  await loadRuns(user.id);
+
+  setWithdrawalAmount("");
+  setNotice("Вывод успешно оформлен! Торговля снова доступна.");
+  setLoading(false);
+}
   const hasHistory = history.length > 0;
 
   return (
