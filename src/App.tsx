@@ -643,10 +643,6 @@ async function cancelChallenge() {
 
     const result = Array.isArray(data) ? data[0] : data;
 
-    if (result?.withdrawal_required) {
-  playVictorySound();
-    }
-
     if (result?.run_status === "completed") {
       setNotice("Поздравляем! Все 35 этапов пройдены. История сохранена.");
     } else if (result?.run_status === "failed") {
