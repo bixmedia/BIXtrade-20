@@ -207,7 +207,6 @@ function playVictorySound() {
   }, 1800);
 }
 export default function App() {
-  const [withdrawalAmount, setWithdrawalAmount] = useState("");
   const [user, setUser] = useState<any>(null);
   const [authReady, setAuthReady] = useState(false);
   const [runs, setRuns] = useState<Run[]>([]);
@@ -707,7 +706,6 @@ async function recordWithdrawal() {
 
   await loadRuns(user.id);
 
-  setWithdrawalAmount("");
   setNotice("Вывод успешно оформлен! Торговля снова доступна.");
   setLoading(false);
 }
