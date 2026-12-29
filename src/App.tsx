@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, useRef, type FormEvent } from "react";
 import {
   Activity, BarChart3, Check, ChevronDown, CircleHelp, Crown,
   LogIn, LogOut, Plus, ShieldCheck, Target, Wallet
