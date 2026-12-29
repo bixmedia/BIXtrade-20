@@ -818,6 +818,13 @@ async function recordWithdrawal() {
   </div>
 
   <div className="detail-row">
+  <span>Общая прибыль</span>
+  <strong className={totalProfit >= 0 ? "positive" : "negative"}>
+    {totalProfit >= 0 ? "+" : ""}${money(totalProfit)}
+  </strong>
+</div>
+
+  <div className="detail-row">
     <span>От начального баланса</span>
     <strong>{lotsPercent.toFixed(2)}%</strong>
   </div>
