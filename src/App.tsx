@@ -706,6 +706,12 @@ async function recordWithdrawal() {
 
   return (
     <div className="app-shell">
+      <audio
+  ref={saxAudioRef}
+  src={`${import.meta.env.BASE_URL}wildman48-sax-under-the-stars-248524.mp3`}
+  preload="auto"
+  loop
+/>
             {pendingWithdrawalRun && (
         <div className="fireworks-overlay">
           <div className="firework" />
