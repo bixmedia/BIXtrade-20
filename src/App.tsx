@@ -187,6 +187,9 @@ export default function App() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const saxAudioRef = useRef<HTMLAudioElement>(null);
+const [soundMuted, setSoundMuted] = useState(false);
+const [soundPlaying, setSoundPlaying] = useState(false);
 
 useEffect(() => {
   const timer = window.setInterval(() => {
